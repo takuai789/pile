@@ -209,6 +209,52 @@
   .ask button { border: 0; border-radius: 10px; padding: 11px; font: inherit; font-size: 15px; font-weight: 700; background: var(--field); color: var(--ink); }
   .ask button.d { background: var(--red); color: #fff; }
 
+  /* カレンダー */
+  .cal-h { display: flex; align-items: center; justify-content: space-between; margin: 4px 0 8px; }
+  .cal-h b { font-size: 17px; }
+  .cal-h button { border: 0; background: var(--card); box-shadow: var(--shadow); width: 36px; height: 36px; border-radius: 50%; font: inherit; font-size: 20px; color: var(--accent); cursor: pointer; }
+  .cal-h .today-btn { width: auto; border-radius: 18px; padding: 0 12px; font-size: 13px; font-weight: 700; }
+  .cgrid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; }
+  .cgrid .wh { text-align: center; font-size: 11px; font-weight: 700; color: var(--tertiary); padding-bottom: 2px; }
+  .cgrid .wh.su { color: #D9534F; } .cgrid .wh.sa { color: #3B6FD8; }
+  .cday { position: relative; min-height: 50px; border: 0; border-radius: 10px; background: var(--field); font: inherit; color: var(--secondary); padding: 4px 2px 3px; display: flex; flex-direction: column; align-items: center; gap: 1px; cursor: pointer; }
+  .cday.blank { background: transparent; cursor: default; }
+  .cday .dn { font-size: 12px; font-weight: 700; }
+  .cday .av { font-size: 10.5px; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.2; }
+  .cday.done { background: rgba(31,157,116,.16); color: #157A59; }
+  .cday.plan { background: var(--card); box-shadow: inset 0 0 0 1.5px rgba(31,157,116,.45); color: var(--accent); }
+  .cday.plan .dn { color: var(--secondary); }
+  .cday.today { outline: 2px solid var(--ink); outline-offset: 1px; }
+  .cday.reach { background: #F4B740; color: #5A3E00; box-shadow: none; }
+  .cday.reach .dn { color: #5A3E00; }
+  .cday .dot { position: absolute; top: 4px; right: 4px; width: 6px; height: 6px; border-radius: 50%; background: #E8962E; }
+  .cal-legend { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 11.5px; color: var(--secondary); margin: 10px 4px 0; }
+  .cal-legend i { display: inline-block; width: 12px; height: 12px; border-radius: 4px; vertical-align: -2px; margin-right: 4px; }
+  .msum { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+  .msum div { background: var(--card); box-shadow: var(--shadow); border-radius: 12px; padding: 9px 12px; font-size: 12px; color: var(--secondary); font-weight: 700; }
+  .msum b { display: block; font-size: 17px; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .goal-card .gt { display: flex; align-items: baseline; gap: 8px; }
+  .goal-card .gt span { flex: 1; font-size: 13px; font-weight: 700; color: var(--secondary); }
+  .goal-card .gt button { border: 0; background: var(--field); border-radius: 8px; padding: 5px 10px; font: inherit; font-size: 12.5px; font-weight: 700; color: var(--accent); cursor: pointer; }
+  .goal-card .gd { font-size: 26px; font-weight: 800; margin-top: 4px; line-height: 1.25; }
+  .goal-card .gd small { font-size: 14px; font-weight: 700; color: var(--secondary); margin-left: 6px; }
+  .goal-card .gs { font-size: 12.5px; color: var(--secondary); margin-top: 2px; line-height: 1.6; }
+  .goal-card .bar { height: 10px; border-radius: 5px; background: var(--field); overflow: hidden; margin: 10px 0 4px; display: flex; }
+  .goal-card .bar .d { background: var(--accent); }
+  .goal-card .bar .p { background: rgba(31,157,116,.3); }
+  .occ { display: flex; align-items: center; gap: 10px; padding: 12px 14px; }
+  .occ + .occ { border-top: .5px solid var(--sep); }
+  .occ .tx { flex: 1; min-width: 0; }
+  .occ .tx .nm { font-size: 15px; font-weight: 700; line-height: 1.4; }
+  .occ .tx .b { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+  .occ .am { font-size: 15.5px; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; text-align: right; }
+  .occ .am s { display: block; font-size: 11.5px; font-weight: 600; color: var(--tertiary); }
+  .occ .st { font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
+  .occ .st.done { background: rgba(31,157,116,.14); color: #157A59; }
+  .occ .st.plan { background: var(--field); color: var(--secondary); }
+  .occ .st.skip { background: rgba(229,87,122,.12); color: #C23B5E; }
+  .occ .st.rec { background: rgba(232,150,46,.15); color: #B36A10; }
+  .occ.tap { cursor: pointer; }
   #updateBanner { position: fixed; left: 12px; right: 12px; bottom: calc(var(--safe-bottom) + 70px); z-index: 1000; display: flex; align-items: center; justify-content: center; gap: 8px; background: var(--accent); color: #fff; border: 0; border-radius: 14px; padding: 14px 18px; font: inherit; font-size: 14px; font-weight: 700; box-shadow: 0 8px 28px rgba(0,0,0,.2); cursor: pointer; transform: translateY(200%); transition: transform .35s cubic-bezier(.32,.72,0,1); }
   #updateBanner.show { transform: translateY(0); }
 </style>
@@ -219,11 +265,13 @@
   <div class="nav"><h1 id="navTitle">pile</h1><button class="r" id="navRight" style="display:none"></button></div>
   <div class="view on" id="homeView"></div>
   <div class="view" id="yearView"></div>
+  <div class="view" id="calView"></div>
   <div class="view" id="listView"></div>
   <div class="view" id="setView"></div>
   <nav class="tabbar">
     <button class="on" data-tab="homeView"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5V12l6 6"/></svg>ぜんたい</button>
     <button data-tab="yearView"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M4 10h16M10 10v10"/></svg>年・月</button>
+    <button data-tab="calView"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="12" cy="15" r="1.4" fill="currentColor"/></svg>カレンダー</button>
     <button data-tab="listView"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="15" width="16" height="5" rx="2.5"/><rect x="4" y="9.5" width="16" height="5" rx="2.5"/><rect x="4" y="4" width="16" height="5" rx="2.5"/></svg>積立</button>
     <button data-tab="setView"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>設定</button>
   </nav>
@@ -260,7 +308,7 @@
   const del = (s, id) => new Promise((res, rej) => { const r = tx(s, 'readwrite').delete(id); r.onsuccess = () => res(); r.onerror = () => rej(r.error); });
 
   // ---------- バージョン（sw.js の CACHE とセットで上げる） ----------
-  const APP_VERSION = '1.9.0';
+  const APP_VERSION = '1.10.0';
 
   // ---------- 定数 ----------
   // account: { id, name, color, order, updatedAt }
@@ -333,13 +381,21 @@
   }
 
   // ---------- 状態 ----------
-  const state = { accounts: [], plans: [], settings: { lifeUsed: 0, lifeGrowthUsed: 0, cardCap: 100000, rcashCap: 50000 }, tab: 'homeView' };
+  const state = { accounts: [], plans: [], history: [], settings: { lifeUsed: 0, lifeGrowthUsed: 0, cardCap: 100000, rcashCap: 50000 }, tab: 'homeView' };
   async function loadAll() {
     state.accounts = (await getAll('accounts')).sort((a, b) => (a.order || 0) - (b.order || 0));
     state.plans = (await getAll('plans')).sort((a, b) => (a.order || 0) - (b.order || 0));
-    const s = (await getAll('meta')).find((x) => x.id === 'settings');
+    const meta = await getAll('meta');
+    const s = meta.find((x) => x.id === 'settings');
     if (s) Object.assign(state.settings, s);
+    // 投資の履歴（カレンダー）。meta ストアの 'history' に入れる（DBの形は変えない）
+    // item: { id, date:'YYYY-MM-DD', amount, fund, accountId, nisa, pay, card, planKey?:'planId|date', updatedAt }
+    //   planKey があるもの … その日の積立の予定を置きかえる（amount 0 ＝しなかった）
+    //   planKey がないもの … 予定にない買付（スポットなど）
+    const h = meta.find((x) => x.id === 'history');
+    state.history = h && Array.isArray(h.items) ? h.items : [];
   }
+  const saveHistory = () => put('meta', { id: 'history', items: state.history, updatedAt: Date.now() });
   const accOf = (id) => state.accounts.find((a) => a.id === id);
   const saveSettings = () => put('meta', Object.assign({ id: 'settings', updatedAt: Date.now() }, state.settings));
 
@@ -586,6 +642,192 @@
     el.innerHTML = html;
   }
 
+  // ---------- カレンダー（履歴と予定） ----------
+  const WDJ = ['日', '月', '火', '水', '木', '金', '土'];
+  const pad2 = (n) => String(n).padStart(2, '0');
+  const isoOf = (d) => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+  const dOf = (s) => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+  const addD = (s, n) => { const d = dOf(s); d.setDate(d.getDate() + n); return isoOf(d); };
+  const mdLabel = (s) => { const d = dOf(s); return `${d.getMonth() + 1}/${d.getDate()}（${WDJ[d.getDay()]}）`; };
+  const shortYen = (v) => v >= 10000 ? (Math.round(v / 1000) / 10).toLocaleString('ja-JP') + '万' : v >= 1000 ? (Math.round(v / 100) / 10) + '千' : String(Math.round(v));
+  const dayOfPlan = (p) => Math.min(28, Math.max(1, Number(p.day) || 1));
+  const wdayOfPlan = (p) => (p.wday == null ? 1 : Number(p.wday));
+  // その日の、積立の予定額（0なら予定なし）
+  function planOn(p, ds, dt) {
+    if (p.paused || !accOf(p.accountId)) return 0;
+    if (p.freq === 'spot') return p.date === ds ? (Number(p.amount) || 0) : 0;
+    const Y = dt.getFullYear(), M = dt.getMonth() + 1, D = dt.getDate(), W = dt.getDay();
+    const k = Y * 12 + (M - 1);
+    if (k < (p.start ? ymIdx(p.start) : -Infinity) || k > endIdx(p)) return 0;
+    let hit = false;
+    if (p.freq === 'daily') hit = W >= 1 && W <= 5;
+    else if (p.freq === 'weekly') hit = W === wdayOfPlan(p);
+    else if (p.freq === 'months') hit = (p.months || []).includes(M) && D === dayOfPlan(p);
+    else hit = D === dayOfPlan(p);
+    return hit ? amountAt(p, k) : 0;
+  }
+  function histByDate() { const m = new Map(); for (const h of state.history) { if (!m.has(h.date)) m.set(h.date, []); m.get(h.date).push(h); } return m; }
+  // その日の中身：[{ kind:'plan'|'extra', p?, key, plan(予定額), amount(実際に数える額), rec? }]
+  function dayItems(ds, hm) {
+    const dt = dOf(ds), recs = (hm || histByDate()).get(ds) || [];
+    const out = [];
+    for (const p of state.plans) {
+      const v = planOn(p, ds, dt); if (!v) continue;
+      const key = p.id + '|' + ds, rec = recs.find((h) => h.planKey === key);
+      out.push({ kind: 'plan', p, key, plan: v, amount: rec ? (Number(rec.amount) || 0) : v, rec });
+    }
+    for (const h of recs) if (!h.planKey) out.push({ kind: 'extra', key: h.id, plan: 0, amount: Number(h.amount) || 0, rec: h });
+    return out;
+  }
+  const dayTotal = (ds, hm) => dayItems(ds, hm).reduce((s, x) => s + x.amount, 0);
+  // 目標：settings.goal = { amount, start:'YYYY-MM-DD', base }。start から数え、base（それまでの分）に足していく
+  function goalCalc() {
+    const g = state.settings.goal; if (!g || !g.amount) return null;
+    const hm = histByDate(), t = today(), limit = addD(t, 365 * 40);
+    let sum = Number(g.base) || 0, done = sum, reach = sum >= g.amount ? (g.start || t) : null, ds = g.start || t;
+    // 今日までは実績、明日からは予定。届く日を探しつつ、今日までの合計も出す
+    while (ds <= limit && (!reach || ds <= t)) {
+      sum += dayTotal(ds, hm);
+      if (ds <= t) done = sum;
+      if (!reach && sum >= g.amount) reach = ds;
+      ds = addD(ds, 1);
+    }
+    return { g, reach, done, left: reach ? Math.round((dOf(reach) - dOf(t)) / 86400000) : null };
+  }
+  function renderCal() {
+    const el = $('#calView');
+    if (!state.accounts.length) { el.innerHTML = `<div class="empty"><b>まず口座と積立を入れましょう</b>「積立」タブの設定から、毎月の予定がカレンダーに並びます。</div>`; return; }
+    const t = today();
+    const ym = state.calYM || t.slice(0, 7);
+    const [Y, M] = ym.split('-').map(Number);
+    const hm = histByDate(), G = goalCalc();
+    let html = '';
+    // 目標
+    if (G) {
+      const pctD = Math.min(100, G.done / G.g.amount * 100);
+      html += `<div class="card goal-card"><div class="gt"><span>目標 ${yen(G.g.amount)}円</span><button id="goalEdit">変更</button></div>
+        <div class="gd">${G.reach ? (G.reach <= t ? `${ymdLabel(G.reach)} に到達` : `${ymdLabel(G.reach)}<small>あと${G.left}日</small>`) : '予定のままでは届きません'}</div>
+        <div class="bar"><div class="d" style="width:${pctD}%"></div></div>
+        <div class="gs">今日まで ${yen(G.done)}円（${Math.floor(pctD)}%）・あと ${yen(Math.max(0, G.g.amount - G.done))}円${G.reach && G.reach > t ? '<br>これからの積立の予定どおりに進んだときの見込みです' : ''}</div></div>`;
+    } else html += `<button class="add-btn" id="goalEdit" style="margin-top:6px">＋ 金額の目標を決める</button>`;
+    // 月
+    html += `<div class="cal-h"><button id="cPrev">‹</button><b>${Y}年${M}月</b><button id="cNext">›</button></div>`;
+    html += `<div class="cgrid">${WDJ.map((w, i) => `<div class="wh ${i === 0 ? 'su' : i === 6 ? 'sa' : ''}">${w}</div>`).join('')}`;
+    const first = new Date(Y, M - 1, 1), dim = new Date(Y, M, 0).getDate();
+    for (let i = 0; i < first.getDay(); i++) html += '<div class="cday blank"></div>';
+    let mDone = 0, mPlan = 0;
+    for (let d = 1; d <= dim; d++) {
+      const ds = `${Y}-${pad2(M)}-${pad2(d)}`;
+      const items = dayItems(ds, hm), v = items.reduce((s, x) => s + x.amount, 0);
+      const edited = items.some((x) => x.rec);
+      if (ds <= t) mDone += v; else mPlan += v;
+      let cls = 'cday';
+      if (G && G.reach === ds) cls += ' reach';
+      else if (v) cls += ds <= t ? ' done' : ' plan';
+      if (ds === t) cls += ' today';
+      html += `<button class="${cls}" data-cd="${ds}"><span class="dn">${d}</span>${v ? `<span class="av">${shortYen(v)}</span>` : ''}${edited ? '<i class="dot"></i>' : ''}</button>`;
+    }
+    html += `</div>`;
+    html += `<div class="msum"><div>この月の実績<b>${yen(mDone)}円</b></div><div>この月の予定<b>${yen(mPlan)}円</b></div></div>`;
+    html += `<div class="cal-legend"><span><i style="background:rgba(31,157,116,.16)"></i>実績</span><span><i style="background:#fff;box-shadow:inset 0 0 0 1.5px rgba(31,157,116,.45)"></i>予定</span><span><i style="background:#E8962E;border-radius:50%;width:8px;height:8px;vertical-align:0"></i>記録で変えた日</span>${G ? '<span><i style="background:#F4B740"></i>目標に届く日</span>' : ''}</div>`;
+    html += `<div class="note">積立の設定から予定を並べています。今日までの予定は「そのとおり買った」として数えます。日付をタップすると、しなかった・金額が違った・スポットで買った、を記録できます。</div>`;
+    el.innerHTML = html;
+    $('#goalEdit').onclick = openGoalSheet;
+    const mv = (n) => { const d = new Date(Y, M - 1 + n, 1); state.calYM = `${d.getFullYear()}-${pad2(d.getMonth() + 1)}`; renderCal(); };
+    $('#cPrev').onclick = () => mv(-1); $('#cNext').onclick = () => mv(1);
+    $$('[data-cd]', el).forEach((b) => b.onclick = () => openDaySheet(b.dataset.cd));
+  }
+  function openGoalSheet() {
+    const g = state.settings.goal || {};
+    const t = today();
+    openSheet(`<h2>金額の目標</h2>
+      <div class="f"><div class="fl">目標の金額</div><div class="yen"><input inputmode="numeric" id="gAmt" placeholder="例：10,000,000" value="${g.amount ? yen(g.amount) : ''}" /></div></div>
+      <div class="f"><div class="fl">数えはじめる日</div><input type="date" id="gStart" value="${esc(g.start || t.slice(0, 4) + '-01-01')}" class="mon" /></div>
+      <div class="f"><div class="fl">その日までに投資した額（あれば）</div><div class="yen"><input inputmode="numeric" id="gBase" placeholder="0" value="${g.base ? yen(g.base) : ''}" /></div><div class="hint">たとえば「NISAの累計で1,000万円」なら、数えはじめる日より前に買った分をここに入れます。</div></div>
+      <div class="btns"><button class="b-sub" id="sCancel">やめる</button><button class="b-main" id="sSave">保存</button></div>
+      ${g.amount ? '<button class="b-del" id="gDel">目標をやめる</button>' : ''}`);
+    const root = $('#sheet');
+    $$('#gAmt, #gBase', root).forEach((i) => i.addEventListener('blur', () => { const v = toNum(i.value); i.value = v ? yen(v) : ''; }));
+    $('#sCancel').onclick = closeSheet;
+    $('#sSave').onclick = async () => {
+      const amount = toNum($('#gAmt').value); if (!amount) { toast('目標の金額を入れてください'); return; }
+      state.settings.goal = { amount, start: $('#gStart').value || t, base: toNum($('#gBase').value) };
+      state.settings.updatedAt = Date.now(); await saveSettings(); closeSheet(); renderCal(); toast('目標を保存しました');
+    };
+    if ($('#gDel')) $('#gDel').onclick = async () => { delete state.settings.goal; state.settings.updatedAt = Date.now(); await saveSettings(); closeSheet(); renderCal(); toast('目標をやめました'); };
+  }
+  function openDaySheet(ds) {
+    const t = today(), past = ds <= t;
+    const items = dayItems(ds);
+    const sum = items.reduce((s, x) => s + x.amount, 0);
+    const row = (x) => {
+      const p = x.p, rec = x.rec;
+      const fund = p ? (p.fund || '（銘柄名なし）') : (rec.fund || 'スポット');
+      const acc = accOf(p ? p.accountId : rec.accountId), nisa = p ? p.nisa : rec.nisa, pay = p ? p.pay : rec.pay;
+      let st;
+      if (x.kind === 'extra') st = '<span class="st rec">記録</span>';
+      else if (rec && !x.amount) st = '<span class="st skip">しなかった</span>';
+      else if (rec) st = '<span class="st rec">金額を記録</span>';
+      else st = past ? '<span class="st done">予定どおり</span>' : '<span class="st plan">予定</span>';
+      return `<div class="occ tap" data-occ="${esc(x.key)}"><div class="tx"><div class="nm">${esc(fund)}</div><div class="b">${st}<span class="chip ${nisa === 'growth' ? 'g' : nisa === 'taxable' ? 'k' : 't'}">${NISA_SHORT[nisa] || 'つみたて'}</span>${acc ? `<span class="chip">${esc(acc.name)}</span>` : ''}<span class="chip">${PAY[pay] || '現金'}</span></div></div>
+        <div class="am">${yen(x.amount)}円${x.kind === 'plan' && rec && x.amount !== x.plan ? `<s>予定 ${yen(x.plan)}円</s>` : ''}</div></div>`;
+    };
+    openSheet(`<h2>${ymdLabel(ds)}（${WDJ[dOf(ds).getDay()]}）</h2>
+      <div class="card hero" style="margin-bottom:12px"><div class="k">${past ? 'この日の投資額' : 'この日の予定'}</div><div class="big" style="font-size:30px">${yen(sum)}<small>円</small></div></div>
+      <div class="f"><div class="fl">中身${items.length ? '（タップで記録・変更）' : ''}</div>${items.length ? `<div class="card" style="padding:0;margin:0">${items.map(row).join('')}</div>` : '<div class="note">この日の予定はありません</div>'}</div>
+      <div class="btns" style="grid-template-columns:1fr 1fr"><button class="b-sub" id="sCancel">閉じる</button><button class="b-main" id="dAdd">＋ 買付を記録</button></div>`);
+    const root = $('#sheet');
+    $('#sCancel').onclick = closeSheet;
+    $('#dAdd').onclick = () => openRecSheet(ds, null);
+    $$('[data-occ]', root).forEach((b) => b.onclick = () => openRecSheet(ds, items.find((x) => x.key === b.dataset.occ)));
+  }
+  // 記録シート：x があればその予定（または記録）を直す。なければ新しい買付
+  function openRecSheet(ds, x) {
+    const p = x && x.p, rec = x && x.rec;
+    const last = state.history[state.history.length - 1];
+    const d = rec ? { ...rec } : p ? { id: uid(), date: ds, amount: x.plan, fund: p.fund || '', accountId: p.accountId, nisa: p.nisa || 'tsumitate', pay: p.pay || 'cash', card: p.card || '', planKey: x.key }
+      : { id: uid(), date: ds, amount: '', fund: last && last.fund || '', accountId: (last && accOf(last.accountId) ? last.accountId : state.accounts[0].id), nisa: last && last.nisa || 'growth', pay: last && last.pay || 'cash', card: '' };
+    const accOpts = Object.fromEntries(state.accounts.map((a) => [a.id, esc(a.name)]));
+    const funds = [...new Set([...state.plans.map((q) => q.fund), ...state.history.map((q) => q.fund)].filter(Boolean))];
+    openSheet(`<h2>${p ? '予定の記録' : rec ? '記録を直す' : '買付を記録'}</h2>
+      ${p ? `<div class="note" style="margin:0 4px 12px">${esc(p.fund || '（銘柄名なし）')} の ${mdLabel(ds)} の予定（${yen(x.plan)}円）です。実際の金額を入れるか、「しなかった」を押してください。</div>` : ''}
+      <div class="f"><div class="fl">金額</div><div class="yen"><input inputmode="numeric" id="rAmt" placeholder="0" value="${d.amount ? yen(d.amount) : ''}" /></div></div>
+      ${p ? '' : `<div class="f"><div class="fl">日付</div><input type="date" id="rDate" value="${esc(d.date)}" class="mon" /></div>
+      <div class="f"><div class="fl">銘柄</div><input type="text" id="rFund" maxlength="40" list="rFunds" placeholder="例：eMAXIS Slim 全世界株式" value="${esc(d.fund)}" /><datalist id="rFunds">${funds.map((f) => `<option value="${esc(f)}">`).join('')}</datalist></div>
+      <div class="f"><div class="fl">口座</div>${segHTML('racc', accOpts, d.accountId)}</div>
+      <div class="f"><div class="fl">NISAの区分</div>${segHTML('rnisa', NISA, d.nisa)}</div>
+      <div class="f"><div class="fl">払い方</div>${segHTML('rpay', PAY, d.pay)}<input type="text" id="rCard" maxlength="20" placeholder="カード名（例：楽天カード）" value="${esc(d.card)}" style="margin-top:8px;display:${d.pay === 'card' ? '' : 'none'}" /></div>`}
+      <div class="btns">${p ? '<button class="b-sub" id="rSkip">しなかった</button>' : '<button class="b-sub" id="sCancel">やめる</button>'}<button class="b-main" id="sSave">保存</button></div>
+      ${rec ? `<button class="b-del" id="rDel">${p ? '記録を消して予定どおりに戻す' : 'この記録を消す'}</button>` : ''}`);
+    const root = $('#sheet');
+    const amt = $('#rAmt'); amt.addEventListener('blur', () => { const v = toNum(amt.value); amt.value = v ? yen(v) : ''; });
+    if (!p) {
+      bindSeg(root, 'racc', (v) => { d.accountId = v; });
+      bindSeg(root, 'rnisa', (v) => { d.nisa = v; });
+      bindSeg(root, 'rpay', (v) => { d.pay = v; $('#rCard').style.display = v === 'card' ? '' : 'none'; });
+      $('#sCancel').onclick = closeSheet;
+    }
+    const commit = async (msg) => {
+      d.updatedAt = Date.now();
+      state.history = state.history.filter((h) => h.id !== d.id); state.history.push(d);
+      await saveHistory(); closeSheet(); renderCal(); toast(msg);
+    };
+    $('#sSave').onclick = async () => {
+      const a = toNum(amt.value);
+      if (!p && !a) { toast('金額を入れてください'); return; }
+      if (p && a === x.plan && !rec) { closeSheet(); toast('予定どおりなので、そのままにしました'); return; }
+      d.amount = a;
+      if (!p) { d.date = $('#rDate').value || ds; d.fund = $('#rFund').value.trim(); d.card = d.pay === 'card' ? $('#rCard').value.trim() : ''; }
+      await commit(p ? (a ? `${yen(a)}円で記録しました` : 'しなかったと記録しました') : '記録しました');
+    };
+    if ($('#rSkip')) $('#rSkip').onclick = async () => { d.amount = 0; await commit('しなかったと記録しました'); };
+    if ($('#rDel')) $('#rDel').onclick = async () => {
+      const old = rec;
+      state.history = state.history.filter((h) => h.id !== rec.id); await saveHistory(); closeSheet(); renderCal();
+      toast(p ? '予定どおりに戻しました' : '消しました', '取り消す', async () => { state.history.push(old); await saveHistory(); renderCal(); });
+    };
+  }
+
   // ---------- 積立一覧 ----------
   function renderList() {
     const el = $('#listView');
@@ -699,6 +941,8 @@
         ${plan && plan.freq !== 'spot' ? `<div id="pChgBox" style="display:none;margin-top:8px"><div style="font-size:12px;font-weight:700;color:var(--accent);margin:0 4px 4px">金額を変えた月（この月から新しい金額）</div><input type="month" id="pChg" value="${today().slice(0, 7)}" class="mon" /></div>` : ''}
         ${plan && hist(plan).length ? `<div class="hist">${hist(plan).map((e) => `<div class="hr"><span>${ymLabel(e.from)}〜</span><b>${yen(e.prev)} → ${yen(e.amount)}円</b><button type="button" data-hdel="${e.from}">取り消す</button></div>`).join('')}</div>` : ''}</div>
       <div class="f"><div class="fl">頻度（スポットは1回だけの買付）</div>${segHTML('freq', FREQ, d.freq)}
+        <div id="pDayBox" style="display:${d.freq === 'monthly' || d.freq === 'months' ? 'flex' : 'none'};align-items:center;gap:8px;margin-top:8px;font-size:14px;font-weight:700;color:var(--secondary)">毎月<select id="pDay" style="height:40px;border:0;background:var(--card);border-radius:10px;padding:0 10px;font:inherit;font-size:16px;color:var(--ink);box-shadow:var(--shadow)">${Array.from({ length: 28 }, (_, i) => `<option value="${i + 1}" ${dayOfPlan(d) === i + 1 ? 'selected' : ''}>${i + 1}日</option>`).join('')}</select>に買う<small style="font-weight:500">（カレンダー用）</small></div>
+        <div id="pWdBox" style="display:${d.freq === 'weekly' ? 'block' : 'none'};margin-top:8px">${segHTML('wday', Object.fromEntries([1, 2, 3, 4, 5].map((w) => [w, WDJ[w] + '曜'])), String(wdayOfPlan(d)))}</div>
         <div class="months" id="pMonths" style="display:${d.freq === 'months' ? 'grid' : 'none'}">${[1,2,3,4,5,6,7,8,9,10,11,12].map((m) => `<button type="button" data-m="${m}" class="${(d.months || []).includes(m) ? 'on' : ''}">${m}月</button>`).join('')}</div>
         <div id="pDateBox" style="display:${d.freq === 'spot' ? 'block' : 'none'};margin-top:8px"><input type="date" id="pDate" value="${esc(d.date || today())}" style="width:100%;height:46px;border:0;background:var(--card);border-radius:12px;padding:0 14px;font-size:16px;color:var(--ink);box-shadow:var(--shadow);-webkit-appearance:none;appearance:none" /></div>
         <div id="pPeriod" style="display:${d.freq === 'spot' ? 'none' : 'block'};margin-top:10px"><div class="two" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
@@ -719,7 +963,8 @@
       $('#pFreqHint').textContent = d.freq === 'spot' ? '1回だけの買付です。毎月の積立の合計には入れず、買付日の年のNISA枠に入れます。' : a ? `年 ${yen(yearly(tmp))}円・月平均 ${yen(monthly(tmp))}円` + (d.freq === 'daily' ? '（年245営業日で計算）' : d.freq === 'weekly' ? '（年52週で計算）' : '') : '';
     };
     bindSeg(root, 'acc', (v) => { d.accountId = v; });
-    bindSeg(root, 'freq', (v) => { d.freq = v; $('#pMonths').style.display = v === 'months' ? 'grid' : 'none'; $('#pDateBox').style.display = v === 'spot' ? 'block' : 'none'; $('#pPeriod').style.display = v === 'spot' ? 'none' : 'block'; hint(); });
+    bindSeg(root, 'wday', (v) => { d.wday = +v; });
+    bindSeg(root, 'freq', (v) => { d.freq = v; $('#pDayBox').style.display = v === 'monthly' || v === 'months' ? 'flex' : 'none'; $('#pWdBox').style.display = v === 'weekly' ? 'block' : 'none'; $('#pMonths').style.display = v === 'months' ? 'grid' : 'none'; $('#pDateBox').style.display = v === 'spot' ? 'block' : 'none'; $('#pPeriod').style.display = v === 'spot' ? 'none' : 'block'; hint(); });
     bindSeg(root, 'nisa', (v) => { d.nisa = v; });
     bindSeg(root, 'pay', (v) => { d.pay = v; $('#pCardBox').style.display = HAS_RATE(v) ? 'block' : 'none'; $('#pCard').style.display = v === 'rcash' ? 'none' : ''; $('#pRcLbl').style.display = v === 'rcash' ? 'flex' : 'none'; if (v === 'rcash' && !$('#pRate').value) $('#pRate').value = '0.5'; });
     $('#pMonths').onclick = (e) => { const b = e.target.closest('[data-m]'); if (!b) return; const m = +b.dataset.m; d.months = (d.months || []).includes(m) ? d.months.filter((x) => x !== m) : [...(d.months || []), m]; b.classList.toggle('on'); hint(); };
@@ -755,6 +1000,7 @@
         if (st) d.start = st; else delete d.start;
         if (en) d.end = en; else delete d.end;
       }
+      if (d.freq === 'monthly' || d.freq === 'months') d.day = +$('#pDay').value || 1;
       d.fund = $('#pFund').value.trim();
       d.card = d.pay === 'card' ? $('#pCard').value.trim() : '';
       d.rate = HAS_RATE(d.pay) ? (Number(String($('#pRate').value).replace(/[^\d.]/g, '')) || 0) : 0;
@@ -769,12 +1015,12 @@
   }
 
   // ---------- 画面 ----------
-  function renderAll() { renderHome(); renderYears(); renderList(); renderSettings(); }
+  function renderAll() { renderHome(); renderYears(); renderCal(); renderList(); renderSettings(); }
   function switchTab(id) {
     state.tab = id;
     $$('.view').forEach((v) => v.classList.toggle('on', v.id === id));
     $$('.tabbar button').forEach((b) => b.classList.toggle('on', b.dataset.tab === id));
-    $('#navTitle').textContent = id === 'homeView' ? 'pile' : id === 'yearView' ? (state.ymode === 'month' ? '月ごと' : '年ごと') : id === 'listView' ? '積立' : '設定';
+    $('#navTitle').textContent = id === 'homeView' ? 'pile' : id === 'yearView' ? (state.ymode === 'month' ? '月ごと' : '年ごと') : id === 'calView' ? 'カレンダー' : id === 'listView' ? '積立' : '設定';
     const r = $('#navRight');
     r.style.display = id === 'listView' && state.accounts.length ? '' : 'none';
     r.textContent = '＋';
@@ -831,7 +1077,7 @@
   function bkText() { let t = 0; try { t = Number(localStorage.getItem(BK_KEY) || 0); } catch (e) {} if (!t) return 'まだ一度もバックアップしていません'; const d = Math.floor((Date.now() - t) / 86400000); return d === 0 ? '前回のバックアップ：今日' : '前回のバックアップから ' + d + '日'; }
   function bkDue() { let t = 0; try { t = Number(localStorage.getItem(BK_KEY) || 0); } catch (e) {} return !t || Date.now() - t >= 30 * 86400000; }
   async function exportData() {
-    const data = { schema: SCHEMA, exportedAt: new Date().toISOString(), accounts: state.accounts, plans: state.plans, settings: state.settings };
+    const data = { schema: SCHEMA, exportedAt: new Date().toISOString(), accounts: state.accounts, plans: state.plans, settings: state.settings, history: state.history };
     if (await bkSave('pile', JSON.stringify(data, null, 2)) !== 'ok') return;
     try { localStorage.setItem(BK_KEY, String(Date.now())); } catch (e) {}
     renderSettings(); toast('書き出しました');
@@ -842,7 +1088,8 @@
       const data = JSON.parse(await f.text());
       if (data.schema !== SCHEMA) { toast('pileのデータではないようです'); return; }
       const merge = async (store, list, cur) => { const m = new Map(cur.map((x) => [x.id, x])); let n = 0; for (const it of (list || [])) { const l = m.get(it.id); if (!l || (it.updatedAt || 0) > (l.updatedAt || 0)) { await put(store, it); n++; } } return n; };
-      const n = await merge('accounts', data.accounts, state.accounts) + await merge('plans', data.plans, state.plans);
+      let n = await merge('accounts', data.accounts, state.accounts) + await merge('plans', data.plans, state.plans);
+      if (Array.isArray(data.history)) { const m = new Map(state.history.map((x) => [x.id, x])); for (const it of data.history) { const l = m.get(it.id); if (!l || (it.updatedAt || 0) > (l.updatedAt || 0)) { m.set(it.id, it); n++; } } state.history = [...m.values()]; await saveHistory(); }
       if (data.settings && (data.settings.updatedAt || 0) > (state.settings.updatedAt || 0)) { Object.assign(state.settings, data.settings); await saveSettings(); }
       await loadAll(); renderAll(); toast(n + '件 取り込みました');
     } catch (err) { toast('取り込めませんでした'); }
